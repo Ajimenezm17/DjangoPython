@@ -28,3 +28,12 @@ class Pizza(models.Model):
 
     def __str__(self):
         return self.nombre
+
+class Proveedor(models.Model):
+    nombre = models.CharField(max_length=100)
+    correo = models.EmailField(unique=True)
+    telefono = models.CharField(max_length=25, blank=True)
+    fecha_de_alta = models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return self.nombre
